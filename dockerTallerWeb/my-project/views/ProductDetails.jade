@@ -1,0 +1,73 @@
+doctype html
+html
+  head
+    title Detalles producto
+    link(rel='stylesheet', href='/stylesheets/style.css')
+    style.
+      .container {
+        max-width: 600px;
+        margin: 0 auto;
+        padding: 20px;
+        border: 1px solid #ddd;
+        border-radius: 10px;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+      }
+      h1 {
+        color: #333;
+        text-align: center;
+      }
+      p {
+        font-size: 18px;
+        color: #555;
+      }
+      strong {
+        color: #333;
+      }
+      .button {
+        display: inline-block;
+        padding: 10px 20px;
+        margin: 10px 0;
+        color: #fff;
+        background-color: #007bff;
+        border: none;
+        border-radius: 5px;
+        text-decoration: none;
+        text-align: center;
+      }
+      .button:hover {
+        background-color: #0056b3;
+      }
+      .delete-button {
+        background-color: #dc3545;
+      }
+      .delete-button:hover {
+        background-color: #c82333;
+      }
+      .back-button {
+        background-color: #6c757d;
+      }
+      .back-button:hover {
+        background-color: #5a6268;
+      }
+  body
+    .container
+      h1 Detalles producto
+      p
+        strong Nombre:
+        | #{product.nombre}
+      p
+        strong Categoría:
+        | #{product.categoria}
+      p
+        strong Precio:
+        | #{product.precio}
+      p
+        strong Cantidad:
+        | #{product.cantidad}
+      p
+        strong Fecha de vencimiento:
+        | #{product.fecha_vencimiento ? new Date(product.fecha_vencimiento).toLocaleDateString('en-GB', { day: '2-digit', month: '2-digit', year: 'numeric' }) : '--'}
+      a.button(href="/productosVista/" + product.nombre + "/edit") Editar
+      form(action="/productosVista/" + product.nombre + "?_method=DELETE" method="POST")
+        button(type="submit" class="button delete-button") Borrar
+      a.button.back-button(href='/productosVista') Volver a productos

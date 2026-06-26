@@ -1,0 +1,85 @@
+doctype html
+html
+  head
+    title Añadir producto
+    link(rel='stylesheet', href='/stylesheets/style.css')
+    style.
+      .container {
+        max-width: 600px;
+        margin: 0 auto;
+        padding: 20px;
+        border: 1px solid #ddd;
+        border-radius: 10px;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        background-color: #f9f9f9;
+      }
+      h1 {
+        color: #333;
+        text-align: center;
+        margin-bottom: 20px;
+      }
+      form {
+        display: flex;
+        flex-direction: column;
+      }
+      .form-group {
+        margin-bottom: 15px;
+      }
+      label {
+        font-weight: bold;
+        color: #555;
+      }
+      input[type="text"],
+      input[type="number"],
+      input[type="date"] {
+        width: 100%;
+        padding: 10px;
+        margin-top: 5px;
+        border: 1px solid #ddd;
+        border-radius: 5px;
+        box-sizing: border-box;
+      }
+      button {
+        padding: 10px 20px;
+        color: #fff;
+        background-color: #007bff;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+      }
+      button:hover {
+        background-color: #0056b3;
+      }
+      a {
+        display: inline-block;
+        padding: 10px 20px;
+        margin-top: 10px;
+        color: #fff;
+        background-color: #6c757d;
+        border-radius: 5px;
+        text-decoration: none;
+        text-align: center;
+      }
+      a:hover {
+        background-color: #5a6268;
+  body
+    .container
+      h1 Añadir nuevo producto
+      form(action="/productosVista/add" method="post")
+        .form-group
+          label(for="categoria") Categoría
+          input#categoria(type="text" name="categoria" required)
+        .form-group
+          label(for="nombre") Nombre
+          input#nombre(type="text" name="nombre" required)
+        .form-group
+          label(for="precio") Precio
+          input#precio(type="number" name="precio" required)
+        .form-group
+          label(for="cantidad") Cantidad
+          input#cantidad(type="number" name="cantidad" required)
+        .form-group
+          label(for="fecha_vencimiento") Fecha de vencimiento
+          input#fecha_vencimiento(type="date" name="fecha_vencimiento")
+        button(type="submit") Añadir producto
+      a(href="/productosVista") Volver a productos

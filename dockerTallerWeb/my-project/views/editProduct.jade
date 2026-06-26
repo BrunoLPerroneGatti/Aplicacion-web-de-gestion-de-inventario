@@ -1,0 +1,88 @@
+doctype html
+html
+  head
+    title Editar Producto
+    link(rel='stylesheet', href='/stylesheets/style.css')
+    style.
+      .container {
+        max-width: 600px;
+        margin: 0 auto;
+        padding: 20px;
+        border: 1px solid #ddd;
+        border-radius: 10px;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        background-color: #f9f9f9;
+      }
+      h1 {
+        color: #333;
+        text-align: center;
+      }
+      h2 {
+        color: #007bff;
+        text-align: center;
+        margin-bottom: 20px;
+      }
+      form {
+        display: flex;
+        flex-direction: column;
+      }
+      form div {
+        margin-bottom: 15px;
+      }
+      label {
+        font-weight: bold;
+        color: #555;
+      }
+      input[type="text"],
+      input[type="number"],
+      input[type="date"] {
+        width: 100%;
+        padding: 10px;
+        margin-top: 5px;
+        border: 1px solid #ddd;
+        border-radius: 5px;
+        box-sizing: border-box;
+      }
+      button {
+        padding: 10px 20px;
+        color: #fff;
+        background-color: #007bff;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+      }
+      button:hover {
+        background-color: #0056b3;
+      }
+      a {
+        display: inline-block;
+        padding: 10px 20px;
+        margin-top: 10px;
+        color: #fff;
+        background-color: #6c757d;
+        border-radius: 5px;
+        text-decoration: none;
+        text-align: center;
+      }
+      a:hover {
+        background-color: #5a6268;
+  body
+    .container
+      h1 Editar Producto
+      h2 #{product.nombre}
+      form(action=`/productosVista/${product.nombre}?_method=PUT` method="POST")
+        div
+          label(for="categoria") Categoría:
+          input(type="text" name="categoria" value=product.categoria)
+        div
+          label(for="precio") Precio:
+          input(type="number" name="precio" value=product.precio)
+        div
+          label(for="cantidad") Cantidad:
+          input(type="number" name="cantidad" value=product.cantidad)
+        div
+          label(for="fecha_vencimiento") Fecha de vencimiento:
+          input(type="date" name="fecha_vencimiento" value=product.fecha_vencimiento ? new Date(product.fecha_vencimiento).toISOString().substring(0, 10) : '')
+        div
+          button(type="submit") Actualizar producto
+      a(href='/productosVista') Volver a productos
